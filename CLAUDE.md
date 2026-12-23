@@ -36,10 +36,20 @@ Read `docs/ARCHITECTURE.md`, `docs/ROADMAP.md` and `docs/DESIGN.md` before any w
 
 ## How to work
 
-- **Decisions first.** Open decisions go to the owner with options, pros and cons and a recommendation
-  for the best result. The answer is recorded below with its date, its reasoning in the docs.
-- **Screens are drawn first**, dark and light, on the design canvas; no interface code is written for a
-  screen until the owner approved its drawing.
+- **Do not ask; decide and continue** (the owner, 2026-12-23). Every decision, technical or visual, is
+  taken by industry standards, and it is always the most correct and most solid path, never the shortest
+  or the one with the least work. For this repository this replaces the global "decisions first" rule:
+  - look at the real options first (specification, documentation, upstream source, a measurement), then
+    choose; "faster to build" is never a reason, and a costlier right way is still the right way;
+  - write the decision down with its date, the options left out and the reason: ARCHITECTURE for
+    technical ones, DESIGN for the interface, the headline below;
+  - tell the owner in the report; they review afterwards, and a correction from them is final;
+  - what the owner already decided is not changed. New evidence against it is reported, with numbers.
+- **What still needs the owner's word**, because it cannot be taken back or needs their hands: a release;
+  `git commit` and `git push` (next rule); deleting or changing anything of theirs outside this
+  repository; money, accounts and signing identities; trying the package on their Mac.
+- **Screens are drawn first**, dark and light, on the design canvas, in the approved look; then they are
+  built. A new screen in that look does not wait for approval. A change of the look itself does.
 - **Commit and push only with the owner's permission, asked each time.** No attribution trailers.
 - **Never release on your own.** No tag, GitHub release or package until the owner tested the build and
   says to release.
@@ -73,6 +83,9 @@ Read `docs/ARCHITECTURE.md`, `docs/ROADMAP.md` and `docs/DESIGN.md` before any w
   window.
 - **Linux, Windows and macOS from the start** (2026-12-23, the owner). Windows is tried in a clone of the
   owner's virtual machine, never the original; the owner tries the unsigned macOS package.
+- **App icon: 2 "Prompt"** (2026-12-23, the owner): it stays readable at 20 px.
+- **Sixel pictures beside kitty graphics** (2026-12-23), in M5: older programs still use them. Strict limits.
+- **Packages: direct downloads from GitHub first** (2026-12-23); the formats are settled before M6.
 - **The look: B "Ledger", with C's sessions pane opened on demand** (2026-12-23, the owner), DESIGN.
 - **Features of the first release** (2026-12-23, the owner): notices when a command ends or waits, actions on
   a command's output (copy, fold, compare), failures marked in the scroll bar, workspaces, picking by
@@ -83,4 +96,4 @@ Read `docs/ARCHITECTURE.md`, `docs/ROADMAP.md` and `docs/DESIGN.md` before any w
 
 ## Open decisions
 
-Listed with options and recommendations in `docs/ROADMAP.md`, "Open decisions".
+In `docs/ROADMAP.md`, "To decide": each is taken by the rule above when its milestone needs it.

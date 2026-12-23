@@ -1,7 +1,8 @@
 # my-term design
 
 Status (2026-12-23): the owner approved the first round and chose **B, with C's pane opened on demand**. The
-second round is drawn and **waiting for approval**. The drawings are on the owner's private design canvas
+second round and icon 2 are approved too. The third round follows that look; the owner reviews it when
+they like, and nothing waits for it. The drawings are on the owner's private design canvas
 ("my-term design").
 
 ## Directions
@@ -20,16 +21,24 @@ B is the window; C's rail is a pane that can be opened. While it is open it take
 full-screen program; light; closing the window while something runs; opening again; checking a paste;
 appearance settings; macOS; Windows 11 with the shell menu.
 
-**Waiting for approval:** the chosen window with the pane open and failures in the scroll bar;
+**Approved, second round:** the chosen window with the pane open and failures in the scroll bar;
 notifications; first start; narrow window; pointing at a command (copy, fold, compare, run again); two runs
 compared; picking by letter; history search; workspaces; drop-down terminal; presenting with secrets
-hidden; three app icons (2 "Prompt" recommended: it stays readable at 20 px).
+hidden; the app icon (2, "Prompt").
 
-**Not drawn yet:** shell integration missing or broken, the other settings pages, links, images, a lost
-host, high contrast, the menu, selection, and light pairs of all but the main window.
+**Third round, drawn in the approved look:** settings for text, shells, sessions, keyboard (with a clash),
+clipboard and links, remote hosts; the main menu and the menu on a selection; links and pictures; shell
+integration not working; a session whose host crashed; high contrast; light versions of the sessions
+pane, palette, split, paste check, settings, output actions, opening again and menus.
 
 ## Behaviour the new screens promise
 
+- A shortcut that a shell uses (Ctrl+R, Ctrl+C…) can be taken only after a warning.
+- Hidden characters in a paste are shown whatever the settings say.
+- Programs can never read the clipboard; there is no setting for it.
+- A plain click never opens a link. The target is shown on hover.
+- A picture over the limits is replaced by a line that says so.
+- A crash report stays on the computer and holds no terminal text.
 - "Run again" and history put a command at the prompt; the user presses Enter.
 - Commands of a workspace file from someone else are shown before they run.
 - Hiding secrets is a help, not a guarantee, and the bar says so. The user switches it on: screen sharing
@@ -46,4 +55,4 @@ host, high contrast, the menu, selection, and light pairs of all but the main wi
 - Sentence case, plain words, buttons that say what they do. Nothing smaller than 11 px, text at 4.5:1.
 - Neutral greys, one blue accent, Ubuntu Sans and Ubuntu Sans Mono, in the visual language of my-kde.
 
-Tokens are written here, with measured contrast, when a direction is approved.
+Tokens are written here with measured contrast in M1, before the first control is built.

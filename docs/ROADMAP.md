@@ -9,8 +9,9 @@ Work is tracked here and nowhere else.
 - [x] First round of drawings (2026-12-23)
 - [x] The owner chose B with C's pane, and the features of the first release (2026-12-23)
 - [x] Second round drawn: the approved features, first start, narrow window, icons (2026-12-23)
-- [ ] **The owner approves the second round and picks an icon**
-- [ ] The missing screens drawn and approved (DESIGN "Not drawn yet")
+- [x] The owner approved the second round and icon 2 (2026-12-23)
+- [x] Third round drawn: every settings page, menus, failures, high contrast, light (2026-12-23)
+- [ ] M0, when the owner says to start building
 
 ## Milestones
 
@@ -32,18 +33,19 @@ Work is tracked here and nowhere else.
 - **M6 Finish.** Accessibility, performance, packages, guide, the owner's test, then one release.
 - **After the release.** Sessions that persist on a remote host over SSH; needs a program on the server.
 
-## Open decisions
+## To decide
 
-| Decision | Options | Recommended |
+Taken without asking, by the rule in `CLAUDE.md`, when the milestone needs it.
+
+| Decision | Options | Leaning |
 | --- | --- | --- |
-| Sixel images besides kitty graphics | yes · no | yes in M5: older programs still use it, and it needs strict limits |
 | Packages | per system, settled before M6 | direct downloads from GitHub first; Flatpak needs a look, as a sandbox and host shells conflict |
 
 ## Things only the owner can do
 
 | What | Needed for |
 | --- | --- |
-| Approve the second round of drawings | M1's window |
+| Say when building starts | M0 |
 | Try the macOS package on the owner's Mac, unsigned, through "Open Anyway" (2026-12-23) | macOS stays "not verified" until then |
 
 Windows is tried in a clone of the owner's KVM virtual machine, never in the original (2026-12-23).
