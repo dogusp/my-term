@@ -1,5 +1,16 @@
-# Object file
-*.o
-
-# Ada Library Information
-*.ali
+/target/
+**/*.rs.bk
+/build/
+/dist/
+.flatpak-builder/
+core.[0-9]*
+*.user
+.idea/
+.vscode/
+__pycache__/
+.claude/settings.local.json
+# Written by cxx-qt-build for the QML language server, with this machine's paths.
+.qmlls.ini
+# Research projects build on their own.
+research/**/target/
+research/**/results/raw/
