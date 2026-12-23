@@ -91,8 +91,11 @@ Read `docs/ARCHITECTURE.md`, `docs/ROADMAP.md` and `docs/DESIGN.md` before any w
   a command's output (copy, fold, compare), failures marked in the scroll bar, workspaces, picking by
   letter, a drop-down terminal, hiding what looks like a secret, searching history (off by default).
   **After it:** sessions that persist on a remote host over SSH.
-- **Not wanted** (2026-12-23, the owner): a special look or guard for production hosts, AI features,
-  accounts and cloud sync, a plugin store. Do not propose them again.
+- **Agent programs run well inside** (2026-12-23, the owner): command-line agents such as Claude Code and
+  Codex are programs we test with, like vim and tmux. They get no special access and no feature of their own.
+- **Not wanted** (2026-12-23, the owner): a special look or guard for production hosts, AI features, a
+  control interface or MCP server for agents, accounts and cloud sync, a plugin store. Do not propose them
+  again.
 
 ## Open decisions
 

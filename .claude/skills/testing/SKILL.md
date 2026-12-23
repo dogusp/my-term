@@ -15,7 +15,7 @@ Nothing is done until it ran. Report real results.
 | Survival | killing windows and hosts (`session-host` skill) |
 | Image | rendered cells compared with approved pictures |
 | Interface | Qt Quick Test: roles, names, keyboard, focus |
-| Real programs | bash, zsh, fish, PowerShell, vim, tmux, less, htop, ssh |
+| Real programs | bash, zsh, fish, PowerShell, vim, tmux, less, htop, ssh, command-line agents (Claude Code, Codex) |
 
 ## What runs when
 - While writing: the tests of what is being changed, once.

@@ -25,8 +25,11 @@ Work is tracked here and nowhere else.
   *Done when* it passes more of esctest2 than any core measured, and every remaining failure is explained.
 - **M3 Everyday terminal.** Renderer, input methods, selection, clipboard, paste check, tabs, splits,
   find, themes, settings. *Done when* the owner uses it for daily work.
+  *Also done when* command-line agents (Claude Code, Codex) run without flicker, take Shift+Enter and
+  multi-line paste, and long output stays quick to scroll.
 - **M4 Commands and sessions.** Shell integrations, the ledger, palette, keeping and
   reopening sessions, notices, output actions, scroll bar marks, picking by letter, workspaces.
+  An agent keeps working with the window closed, and a notice comes when it ends or waits for an answer.
   *To settle first:* how folding works on rows still on the live screen, without changing the grid.
 - **M5 Graphics and the rest.** Kitty graphics, ligatures, drop-down terminal, hiding secrets,
   history search.
