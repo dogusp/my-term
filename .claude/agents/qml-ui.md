@@ -26,5 +26,6 @@ is left undone, and what the build and the run must show. Call it "not built", n
 - No control the owner uses is taken away to make a screen look plainer.
 
 ## Done means
-The screen, its states and its tests are written and your diff is read. List what the main session has to look
-at when it runs the program: dark and light, keyboard only, each action exercised (shown is not working).
+The screen, its states and its tests (`MY_TERM_TEST_DISPLAY`, `testing` skill) are written and your diff is
+read. List what the main session has to look at when it runs the program on the real screen: dark and light,
+mouse, keyboard only, each action exercised (shown is not working).

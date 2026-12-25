@@ -24,5 +24,5 @@ is left undone, and what the build and the run must show. Call it "not built", n
 - No work while nothing changes; no allocation per frame on the steady path.
 - For every performance change, name the question and the method; the main session measures before and after
   on the same machine.
-- Write the image tests for 100, 150 and 200 %, dark and light. The main session runs them and looks at the
-  pictures.
+- Write the image tests for 100, 150 and 200 %, dark and light. What opens a window obeys
+  `MY_TERM_TEST_DISPLAY` (`testing` skill). The main session runs them and looks at the pictures.

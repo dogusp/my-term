@@ -18,5 +18,7 @@ is left undone, and what the build and the run must show. Call it "not built", n
 ## Your area
 `.github/`, `packaging/`, `CHANGELOG.md`, versions. Read the `release` skill.
 
+CI has no screen: only there `MY_TERM_TEST_DISPLAY=hidden` is set.
+
 Prepare releases; never cut one: no tag, GitHub release or package without the owner's word. CI must be
 green on all three systems, and a job never hides a failure (`continue-on-error` only in trials that say so).

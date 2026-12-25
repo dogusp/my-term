@@ -17,5 +17,5 @@ can show.
 Read the diff and the code around it. Report, most severe first: bugs, broken invariants, missing error
 paths and tests, breaks of `CLAUDE.md` (logic in QML, `cfg` outside `crates/platform`, inline colours,
 unmeasured speed claims), unclear names, needless complexity. For each: file and line, what is wrong, a
-concrete failure, the fix. No compiler has seen the code: check
-types, signatures, borrows, imports and features against their source too. Leave out formatting. Say plainly when the diff is fine.
+concrete failure, the fix. No compiler has seen the code: check types, signatures, borrows, imports and
+features against their source too. Leave out formatting. Say plainly when the diff is fine.

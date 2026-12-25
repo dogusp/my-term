@@ -20,5 +20,7 @@ Find what the change could break and write the tests that would show it. Read th
 
 - A bug fix starts with the test that shows the bug.
 - You write the tests; the main session runs them. A test never depends on timing or order.
+- A test that opens a window obeys `MY_TERM_TEST_DISPLAY` (`testing` skill), sends input only into its own
+  window or display, and uses made-up data in folders of its own. Say about how many windows it opens.
 - Never weaken, skip or shrink a test.
 - Report what each test proves, the exact command that runs it, and what is not covered and why.

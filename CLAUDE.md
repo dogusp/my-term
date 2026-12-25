@@ -46,9 +46,9 @@ Read `docs/ARCHITECTURE.md`, `docs/ROADMAP.md` and `docs/DESIGN.md` before any w
   - tell the owner in the report; they review afterwards, and a correction from them is final;
   - what the owner already decided is not changed. New evidence against it is reported, with numbers.
 - **What still needs the owner's word**, because it cannot be taken back or needs their hands: a release;
-  the start of a build ("Write first, build once");
-  `git commit` and `git push` (next rule); deleting or changing anything of theirs outside this
-  repository; money, accounts and signing identities; trying the package on their Mac.
+  the start of a build ("Write first, build once"); `git commit` and `git push` (next rule); deleting or
+  changing anything of theirs outside this repository; money, accounts and signing identities; trying the
+  package on their Mac.
 - **Screens are drawn first**, dark and light, on the design canvas, in the approved look; then they are
   built. A new screen in that look does not wait for approval. A change of the look itself does.
 - **Commit and push only with the owner's permission, asked each time.** No attribution trailers.
@@ -93,7 +93,23 @@ Read `docs/ARCHITECTURE.md`, `docs/ROADMAP.md` and `docs/DESIGN.md` before any w
   An agent's report is not proof: look at drawings and screens yourself.
 - **Skills** in `.claude/skills/`: `vt-conformance`, `untrusted-output`, `session-host`, `rendering`,
   `platforms`, `testing`, `cxx-qt-bridge`, `qml-controls`, `release`. Read the one for your area first.
-- **Synthetic input never goes to the owner's desktop**, only to a private display or a VM.
+- **On the computer's own screen** (the owner, 2026-12-25, permanent).
+  1. **Every test that opens the application, and every run to look at it, happens on this computer's real
+     screen**, where the owner can watch. No hidden display: no Xvfb, no virtual compositor, no headless
+     browser, no offscreen platform.
+  2. **Tests that start a display of their own stay isolated but visible**: it runs as a window on the owner's
+     desktop, for example a nested `kwin_wayland` with `--wayland-display` instead of `--virtual`, or a
+     browser in headed mode. The switch is `MY_TERM_TEST_DISPLAY`: always `visible` here, `hidden` only in
+     CI, which has no screen.
+  3. **Simulated keys and clicks go only into the test's own window or display**, never into the owner's other
+     windows. If that cannot be guaranteed for a test, tell the owner and ask before running it.
+  4. **Made-up data and folders of their own** for tests and trial runs, never the owner's real accounts,
+     files, passwords or settings.
+  5. **Before a run that opens many windows**, tell the owner about how many there will be and how long it
+     takes. If they disturb each other or the owner, run fewer at the same time; never skip a test for it.
+  6. **Looking at it is part of the work**: open the changed screens, use them with mouse and keyboard, light
+     and dark, and tell the owner what was seen and where it ran. Close what was opened when done.
+  7. Tests without a window (unit tests, parsers, database) stay as they are.
 - **`.claude/settings.json` and `.claude/hooks/` run code** on the machine of whoever opens this
   repository: review changes like executable code. Their tests:
   `python3 -I -m unittest discover -s .claude/hooks -p 'test_*.py'`.
