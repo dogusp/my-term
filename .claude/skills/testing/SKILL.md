@@ -5,11 +5,11 @@ description: How my-term is tested and what runs when. Read before claiming anyt
 
 # Testing
 
-Nothing is done until it ran. Report real results.
+Nothing works until it ran; until then it is "not built". Report real results.
 
 | Layer | What |
 | --- | --- |
-| Unit, property | `cargo test -p <crate>`; more cases with `PROPTEST_CASES=10000` |
+| Unit, property | `cargo test`; more cases with `PROPTEST_CASES=10000` |
 | Conformance | esctest2, vttest, differential (`vt-conformance` skill) |
 | Fuzz | parser, wire messages, settings, image decoders |
 | Survival | killing windows and hosts (`session-host` skill) |
@@ -18,12 +18,18 @@ Nothing is done until it ran. Report real results.
 | Real programs | bash, zsh, fish, PowerShell, vim, tmux, less, htop, ssh, command-line agents (Claude Code, Codex) |
 
 ## What runs when
-- While writing: the tests of what is being changed, once.
-- Before a commit: `cargo fmt --all --check`, clippy with `-D warnings`, and the tests of the changed
-  crates and those that depend on them. A change to `Cargo.toml` or `Cargo.lock` affects all.
-- After agents worked: the main session runs those tests again on the combined tree; an agent's green run
-  covers only its own part.
-- End of a milestone: everything, 10,000 property cases, long fuzzing, each system and desktop.
+"Write first, build once" in `CLAUDE.md` is the rule. Only the main session compiles or runs anything.
+- While writing: nothing but `cargo fmt`. Tests are written complete, together with the code.
+- The build, on the owner's word, one cargo run at a time:
+  1. `Cargo.lock` up to date: `--locked` stops on a missing or old one, so the main session updates it first
+     and reads what changed.
+  2. `cargo check --workspace --all-targets --keep-going --locked`, mended in bulk, until there are no errors.
+  3. `cargo clippy --workspace --all-targets --keep-going --locked`, until there are no warnings.
+  4. `cargo test --workspace --no-fail-fast --locked`, once. After a mend: what failed and what it touched.
+  5. The program itself.
+- Keep each round's output in a log in the scratch folder: progress is reported from it. Delete it at the end.
+- Before a commit: that build is green, and so is `cargo fmt --all --check`.
+- End of a milestone: also 10,000 property cases, long fuzzing, each system and desktop.
 - CI: everything, on every push, on three systems.
 
 ## Running the app

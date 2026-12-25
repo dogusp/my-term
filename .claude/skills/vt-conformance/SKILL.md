@@ -10,6 +10,7 @@ xterm's `ctlseqs`, then DEC STD 070 and the VT manuals, then ECMA-48. Newer prot
 graphics, OSC 8, OSC 133, modes 2026 and 2027) follow their own documents. Read them; do not recall them.
 
 ## Proof
+Written with the change, run by the main session in the build.
 - **esctest2** with xterm's expectations, each test in its own process. Numbers to beat, of 596 (my-cm,
   2026-12-22): wezterm-term 339, alacritty_terminal 278. esctest2 reads the screen back through DECRQCRA;
   the harness answers that from the grid, the product never does.

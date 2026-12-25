@@ -19,6 +19,8 @@ description: The invariants of my-term's session host - what survives what, atta
 Reboot ends everything; logging out may. Never promise more in the interface or the README.
 
 ## Proof
+Written as tests with the change, run by the main session in the build.
+
 Kill the window with SIGKILL (`TerminateProcess` on Windows) at every step of attach, resize and update;
 fill the pipe and stop reading; attach twice at once; connect as another user; keep a recorded host of
 the previous version in the tests. All on each of the three systems.

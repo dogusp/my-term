@@ -11,7 +11,7 @@ Work is tracked here and nowhere else.
 - [x] Second round drawn: the approved features, first start, narrow window, icons (2026-12-23)
 - [x] The owner approved the second round and icon 2 (2026-12-23)
 - [x] Third round drawn: every settings page, menus, failures, high contrast, light (2026-12-23)
-- [ ] M0, when the owner says to start building
+- [ ] M0, when the owner says to start
 
 ## Milestones
 
@@ -48,7 +48,8 @@ Taken without asking, by the rule in `CLAUDE.md`, when the milestone needs it.
 
 | What | Needed for |
 | --- | --- |
-| Say when building starts | M0 |
+| Say when the work starts | M0 |
+| Say when each build starts, once the code is written and reviewed | every milestone |
 | Try the macOS package on the owner's Mac, unsigned, through "Open Anyway" (2026-12-23) | macOS stays "not verified" until then |
 
 Windows is tried in a clone of the owner's KVM virtual machine, never in the original (2026-12-23).

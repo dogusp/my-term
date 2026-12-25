@@ -8,7 +8,8 @@ description: The rules for supporting Linux, Windows and macOS in my-term - wher
 ## Rules
 - One interface per need in `crates/platform`, one file per system. Tests of the interface run on all three.
 - "Supported" means it ran there. Status is kept per system in ROADMAP; an untested one says "not verified".
-- Look behaviour up in the system's documentation or run it. Mark what comes from neither as unknown.
+- Look behaviour up in the system's documentation or source. What only a run can show, the main session runs;
+  until then it is marked unknown.
 
 ## What differs
 - **Linux**: Wayland first, X11 too; KDE, GNOME and a plain compositor. A process may be ended at logout

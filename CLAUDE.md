@@ -46,6 +46,7 @@ Read `docs/ARCHITECTURE.md`, `docs/ROADMAP.md` and `docs/DESIGN.md` before any w
   - tell the owner in the report; they review afterwards, and a correction from them is final;
   - what the owner already decided is not changed. New evidence against it is reported, with numbers.
 - **What still needs the owner's word**, because it cannot be taken back or needs their hands: a release;
+  the start of a build ("Write first, build once");
   `git commit` and `git push` (next rule); deleting or changing anything of theirs outside this
   repository; money, accounts and signing identities; trying the package on their Mac.
 - **Screens are drawn first**, dark and light, on the design canvas, in the approved look; then they are
@@ -56,18 +57,39 @@ Read `docs/ARCHITECTURE.md`, `docs/ROADMAP.md` and `docs/DESIGN.md` before any w
 - **`main` only**: no feature branches, worktrees or agent isolation (`.claude/settings.json` and a hook
   deny them). Agents share one tree and never stage. The main session stages by path and reads
   `git diff --cached`. Nobody runs `git add -A`, `stash`, `reset --hard`, `checkout -- .` or `clean`.
-- **Test what changed, once.** While writing: the tests of the changed crates or QML files. Before a
-  commit: fmt, clippy and the tests of the changed crates and their dependents. At the end of a
-  milestone: everything, with the long runs. CI runs the whole suite on every push; a red CI comes first.
-- **At most 5 agents at a time; the main session merges** (the owner, 2026-12-25, permanent).
-  - The limit counts every running agent, of any type, background ones and workflows included. Agents
-    start no agents of their own.
-  - Agents write code and review. Agents that write at the same time get separate files.
-  - Merging is the main session's work and is never handed to an agent: it reads every agent's diff, fits
-    the parts together, settles conflicts, runs the tests on the combined result, stages and commits.
+- **Write first, build once** (the owner, 2026-12-25, permanent).
+  1. **Agents only write.** Each writes its whole part: code, docs and complete tests. No agent compiles or
+     runs anything: no `cargo build`, `check`, `clippy`, `test` or `run`. `cargo fmt` is fine. As no compiler
+     tells them, they read the types and signatures they use at their source, and their own diff from start
+     to end.
+  2. **Agents review every part by reading**, also without building. The writer mends what the review finds.
+  3. **Everybody works in the repository itself**: no copies of the code, no patches to join, no second target
+     folder. Each agent has its own area; two parts that need the same file come one after the other. Agents
+     never stage, commit, stash, reset or check out. The main session looks through everything.
+  4. **At most 5 agents at the same time**, of any type, reviewers, background agents and workflows included.
+     The rest waits in a queue. Agents start no agents of their own.
+  5. **The build starts only when the owner says so.** When all the code is written and reviewed, the main
+     session says it is ready and waits for their word.
+  6. **The main session builds, once for everything**, in this order:
+     - `cargo check --workspace --all-targets --keep-going --locked`, so that all errors that can be found
+       come in one round. Mend them in bulk and repeat until there are none. Crates that depend on a broken
+       one are only checked in the next round, so new errors there are normal.
+     - `cargo clippy` over the workspace with the same flags; mend the warnings in bulk.
+     - All tests once, with `--no-fail-fast`. After a mend, only what failed and what the mend touched.
+     - Run the program itself.
+  7. **The main session mends everything that falls in the build** itself, never an agent.
+  8. **Never two cargo runs in the same target folder at once**: the second only waits for the first.
+  9. **Nothing is left out for speed**: no test skipped, weakened or made smaller, no warning silenced without
+     a reason. A cause is mended, not its symptom.
+  10. **Say plainly "not built"** until the build was green. Never write "works" before it ran. When the owner
+      asks how far it is, look at the log first, and give the round, the number of errors and what is left.
+  11. **Clean up afterwards**: scratch files and build output that is no longer needed are deleted. Look at
+      anything you did not create before deleting it, and ask the owner if it holds something unexpected.
+- **Code is committed only after that build was green.** At the end of a milestone the long runs come too
+  (`testing` skill). CI runs the whole suite on every push; a red CI comes first.
 - **Agents** in `.claude/agents/`: `vt-core`, `session-host`, `renderer`, `platform-integration`,
   `rust-core`, `qml-ui` (after `ux-designer`), `test-engineer`, `code-reviewer`, `security-reviewer`,
-  `release-engineer`. Independent parts run in parallel; reviewers' findings are fixed before a commit.
+  `release-engineer`. Independent parts are written in parallel, within the limit above.
   An agent's report is not proof: look at drawings and screens yourself.
 - **Skills** in `.claude/skills/`: `vt-conformance`, `untrusted-output`, `session-host`, `rendering`,
   `platforms`, `testing`, `cxx-qt-bridge`, `qml-controls`, `release`. Read the one for your area first.

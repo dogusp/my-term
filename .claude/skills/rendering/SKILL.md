@@ -13,6 +13,7 @@ description: How my-term's terminal area is drawn and how latency, throughput, m
 - Losing the GPU device recreates everything from the grid.
 
 ## Measuring
+Only the main session measures, on a finished build, with nothing else compiling.
 - **Latency**: from key to changed pixel, on a real compositor, many samples, median and p99, with the
   compositor and refresh rate named. Compare terminals only on the same machine in the same session.
 - **Throughput**: instructions per byte beside wall time; the owner's machine is often busy, and wall time
