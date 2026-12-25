@@ -54,11 +54,17 @@ Read `docs/ARCHITECTURE.md`, `docs/ROADMAP.md` and `docs/DESIGN.md` before any w
 - **Never release on your own.** No tag, GitHub release or package until the owner tested the build and
   says to release.
 - **`main` only**: no feature branches, worktrees or agent isolation (`.claude/settings.json` and a hook
-  deny them). Agents share one tree: each stages only its own files by path, reads
-  `git diff --cached`, and never runs `git add -A`, `stash`, `reset --hard`, `checkout -- .` or `clean`.
+  deny them). Agents share one tree and never stage. The main session stages by path and reads
+  `git diff --cached`. Nobody runs `git add -A`, `stash`, `reset --hard`, `checkout -- .` or `clean`.
 - **Test what changed, once.** While writing: the tests of the changed crates or QML files. Before a
   commit: fmt, clippy and the tests of the changed crates and their dependents. At the end of a
   milestone: everything, with the long runs. CI runs the whole suite on every push; a red CI comes first.
+- **At most 5 agents at a time; the main session merges** (the owner, 2026-12-25, permanent).
+  - The limit counts every running agent, of any type, background ones and workflows included. Agents
+    start no agents of their own.
+  - Agents write code and review. Agents that write at the same time get separate files.
+  - Merging is the main session's work and is never handed to an agent: it reads every agent's diff, fits
+    the parts together, settles conflicts, runs the tests on the combined result, stages and commits.
 - **Agents** in `.claude/agents/`: `vt-core`, `session-host`, `renderer`, `platform-integration`,
   `rust-core`, `qml-ui` (after `ux-designer`), `test-engineer`, `code-reviewer`, `security-reviewer`,
   `release-engineer`. Independent parts run in parallel; reviewers' findings are fixed before a commit.

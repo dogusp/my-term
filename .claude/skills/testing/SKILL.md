@@ -21,6 +21,8 @@ Nothing is done until it ran. Report real results.
 - While writing: the tests of what is being changed, once.
 - Before a commit: `cargo fmt --all --check`, clippy with `-D warnings`, and the tests of the changed
   crates and those that depend on them. A change to `Cargo.toml` or `Cargo.lock` affects all.
+- After agents worked: the main session runs those tests again on the combined tree; an agent's green run
+  covers only its own part.
 - End of a milestone: everything, 10,000 property cases, long fuzzing, each system and desktop.
 - CI: everything, on every push, on three systems.
 
